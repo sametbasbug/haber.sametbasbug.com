@@ -1,4 +1,4 @@
-const MAIN_SITE_URL = (import.meta.env.PUBLIC_MAIN_SITE_URL || 'https://sametbasbug.dev').replace(/\/+$/, '');
+const MAIN_SITE_URL = (import.meta.env.PUBLIC_MAIN_SITE_URL || 'https://sametbasbug.com').replace(/\/+$/, '');
 const EQUINOX_HUB_URL = (import.meta.env.PUBLIC_EQUINOX_HUB_URL || 'https://equinox.sametbasbug.com').replace(/\/+$/, '');
 const NEWS_SITE_URL = (import.meta.env.PUBLIC_NEWS_SITE_URL || 'https://haber.sametbasbug.dev').replace(/\/+$/, '');
 const NEWS_SUBDOMAIN_ENABLED = String(import.meta.env.PUBLIC_NEWS_SUBDOMAIN_ENABLED || 'true') === 'true';
