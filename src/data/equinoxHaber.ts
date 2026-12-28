@@ -70,7 +70,7 @@ export function slugifyNewsCategory(category: string) {
 export function getNewsCategoryHref(category?: string) {
 	const homeHref = getNewsHomeHref();
 	if (!category || category === 'Tümü') return homeHref;
-	const url = homeHref.startsWith('http') ? new URL(homeHref) : new URL(homeHref, 'https://sametbasbug.dev');
+	const url = homeHref.startsWith('http') ? new URL(homeHref) : new URL(homeHref, 'https://sametbasbug.com');
 	url.searchParams.set('kategori', slugifyNewsCategory(category));
 	if (!homeHref.startsWith('http')) return `${url.pathname}${url.search}`;
 	return url.toString();
