@@ -66,7 +66,7 @@ export function getNewsArchiveHref() {
  * bu maddenin pratik karşılığı zayıf, ama bağlantıyı vermemek için de bir
  * neden yok: lisansı seçen taraf biziz.
  */
-const SOURCE_CODE_URL = 'https://github.com/sametbasbug/haber.sametbasbug.dev';
+const SOURCE_CODE_URL = 'https://github.com/sametbasbug/haber.sametbasbug.com';
 
 export function getSourceCodeHref() {
   return SOURCE_CODE_URL;

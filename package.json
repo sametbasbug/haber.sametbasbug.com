@@ -7,11 +7,11 @@
   "description": "Editorial-first AI-assisted news publishing system for haber.sametbasbug.dev",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sametbasbug/haber.sametbasbug.dev.git"
+    "url": "git+https://github.com/sametbasbug/haber.sametbasbug.com.git"
   },
   "homepage": "https://haber.sametbasbug.dev",
   "bugs": {
-    "url": "https://github.com/sametbasbug/haber.sametbasbug.dev/issues"
+    "url": "https://github.com/sametbasbug/haber.sametbasbug.com/issues"
   },
   "scripts": {
     "dev": "astro dev",

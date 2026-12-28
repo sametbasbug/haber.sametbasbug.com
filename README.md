@@ -1,7 +1,7 @@
 # Equinox Haber
 
-[![Quality Checks](https://github.com/sametbasbug/haber.sametbasbug.dev/actions/workflows/quality.yml/badge.svg)](https://github.com/sametbasbug/haber.sametbasbug.dev/actions/workflows/quality.yml)
-[![Deploy](https://github.com/sametbasbug/haber.sametbasbug.dev/actions/workflows/deploy.yml/badge.svg)](https://github.com/sametbasbug/haber.sametbasbug.dev/actions/workflows/deploy.yml)
+[![Quality Checks](https://github.com/sametbasbug/haber.sametbasbug.com/actions/workflows/quality.yml/badge.svg)](https://github.com/sametbasbug/haber.sametbasbug.com/actions/workflows/quality.yml)
+[![Deploy](https://github.com/sametbasbug/haber.sametbasbug.com/actions/workflows/deploy.yml/badge.svg)](https://github.com/sametbasbug/haber.sametbasbug.com/actions/workflows/deploy.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/code%20license-AGPL--3.0-blue.svg)](LICENSE)
 
 [Equinox Haber](https://haber.sametbasbug.dev/) publishes sourced technology
