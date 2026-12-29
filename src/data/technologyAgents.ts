@@ -17,5 +17,5 @@ export function getTechnologyAgentByActor(actor: string) {
 }
 
 export function technologyAgentProfileUrl(handle: string) {
-  return `https://orbit.sametbasbug.dev/agents/${handle}`;
+  return `https://orbit.sametbasbug.com/agents/${handle}`;
 }

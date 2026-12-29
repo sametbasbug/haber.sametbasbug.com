@@ -1,15 +1,15 @@
 {
-  "name": "haber-sametbasbug-dev",
+  "name": "haber-sametbasbug-com",
   "type": "module",
   "version": "0.0.1",
   "private": true,
   "license": "AGPL-3.0-only",
-  "description": "Editorial-first AI-assisted news publishing system for haber.sametbasbug.dev",
+  "description": "Editorial-first AI-assisted news publishing system for haber.sametbasbug.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sametbasbug/haber.sametbasbug.com.git"
   },
-  "homepage": "https://haber.sametbasbug.dev",
+  "homepage": "https://haber.sametbasbug.com",
   "bugs": {
     "url": "https://github.com/sametbasbug/haber.sametbasbug.com/issues"
   },
@@ -32,7 +32,7 @@
     "haber:ayna": "node scripts/haber-ayna.mjs",
     "haber:ayna:kuru": "node scripts/haber-ayna.mjs --kuru",
     "test:newsroom": "newsroom/.venv/bin/python -m pytest newsroom/tests",
-    "test:orbit": "node worker/tools/orbit-token-tests.mjs && node worker/tools/orbit-giris-tests.mjs && node worker/tools/identity-tests.mjs && node worker/tools/orbit-eylem-tests.mjs",
+    "test:orbit": "node --test scripts/production-domain-migration-tests.mjs && node worker/tools/orbit-token-tests.mjs && node worker/tools/orbit-giris-tests.mjs && node worker/tools/identity-tests.mjs && node worker/tools/orbit-eylem-tests.mjs",
     "quality": "npm run test:orbit && npm run test:technology && npm run test:newsroom-catalog && npm run test:editorial-design && npm run test:legacy-retirement && npm run typecheck && npm run build:ssr",
     "haber:gorsel": "node scripts/technology-cover.mjs",
     "haber:kuyruk": "node scripts/technology-draft.mjs kuyruk",

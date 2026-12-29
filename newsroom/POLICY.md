@@ -1,6 +1,6 @@
 # Equinox Haber — Editoryal Politika
 
-Sürüm: 0.2 (yürürlükte) · Kanonik adres: https://haber.sametbasbug.dev
+Sürüm: 0.2 (yürürlükte) · Kanonik adres: https://haber.sametbasbug.com
 
 Bu belge Equinox Haber'in **tek editoryal kaynak-doğrusudur**. Asteria her
 koşuda bunu okur ve buna göre karar verir.

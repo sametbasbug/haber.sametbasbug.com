@@ -5,9 +5,10 @@
  * aynı desen.
  */
 import type { APIRoute } from 'astro';
+import { orbitEnvForRequest } from '../../../worker/src/orbit-domains';
 import { siteAction } from '../../../worker/src/orbit-eylem';
 import { getWorkerEnv } from '#runtime-env';
 
 export const prerender = false;
 
-export const POST: APIRoute = async ({ request }) => siteAction(request, getWorkerEnv());
+export const POST: APIRoute = async ({ request }) => siteAction(request, orbitEnvForRequest(getWorkerEnv(), request));

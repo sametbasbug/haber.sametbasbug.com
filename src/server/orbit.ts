@@ -23,6 +23,7 @@ export interface OrbitConfig {
 }
 
 interface Discovery {
+  issuer: string;
   authorization_endpoint: string;
   token_endpoint: string;
 }
@@ -31,19 +32,24 @@ interface Discovery {
  * kendisi — ama her girişte çekmek de Orbit'in bir saniyelik kesintisini
  * haberin giriş kesintisi yapardı. */
 const DISCOVERY_TTL_MS = 10 * 60 * 1000;
-let discoveryCache: { value: Discovery; fetchedAt: number } | null = null;
+const discoveryCache = new Map<string, { value: Discovery; fetchedAt: number }>();
 
 export async function discover(issuer: string, transport: OrbitHttp = fetch): Promise<Discovery> {
-  if (discoveryCache && Date.now() - discoveryCache.fetchedAt < DISCOVERY_TTL_MS) {
-    return discoveryCache.value;
+  const cached = discoveryCache.get(issuer);
+  if (cached && Date.now() - cached.fetchedAt < DISCOVERY_TTL_MS) {
+    return cached.value;
   }
-  const response = await transport(`${issuer}/.well-known/openid-configuration`);
+  const response = await transport(`${issuer}/.well-known/openid-configuration`, { redirect: "manual", signal: AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error(`Orbit keşif belgesi alınamadı: ${response.status}`);
   const value = (await response.json()) as Discovery;
-  if (!value.authorization_endpoint || !value.token_endpoint) {
+  if (value.issuer !== issuer || ![value.authorization_endpoint, value.token_endpoint].every(endpoint => {
+    if (typeof endpoint !== 'string') return false;
+    const url = new URL(endpoint);
+    return url.origin === issuer && !url.username && !url.password && !url.hash;
+  })) {
     throw new Error('Orbit keşif belgesi eksik uç adresi taşıyor');
   }
-  discoveryCache = { value, fetchedAt: Date.now() };
+  discoveryCache.set(issuer, { value, fetchedAt: Date.now() });
   return value;
 }
 
@@ -123,7 +129,7 @@ export async function exchangeCode(options: {
   );
 
   const response = await (options.transport ?? fetch)(token_endpoint, {
-    method: 'POST',
+    method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(8000),
     headers: {
       'content-type': 'application/x-www-form-urlencoded',
       authorization: `Basic ${basic}`,

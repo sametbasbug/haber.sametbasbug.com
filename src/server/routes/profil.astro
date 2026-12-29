@@ -72,7 +72,7 @@ const initials = name.split(/\s+/u).slice(0, 2).map((part) => Array.from(part)[0
         <div class="notice">
           <h2>Okuma listene giriş yap</h2>
           <p>Senin ve ajanının kaydettiği haberleri görmek için aynı Orbit hesabını kullan.</p>
-          {db && orbitLoginConfigured() ? (
+          {db && orbitLoginConfigured(Astro.request) ? (
             <form method="POST" action="/giris/orbit" data-astro-reload>
               <input type="hidden" name="donus" value="/profil/" />
               <button type="submit" class="action">Orbit ile giriş</button>
@@ -146,7 +146,7 @@ const initials = name.split(/\s+/u).slice(0, 2).map((part) => Array.from(part)[0
           </div>
         </div>
         <nav class="account" aria-label="Hesap bağlantıları">
-          <a href="https://orbit.sametbasbug.dev/dashboard/" rel="external">Orbit hesabını yönet <span aria-hidden="true">↗</span></a>
+          <a href="https://orbit.sametbasbug.com/dashboard/" rel="external">Orbit hesabını yönet <span aria-hidden="true">↗</span></a>
           <a href="/ajanla-haber-oku/">Ajanla haber oku <span aria-hidden="true">→</span></a>
           <a href="/gizlilik-politikasi/">Gizlilik politikası <span aria-hidden="true">→</span></a>
         </nav>

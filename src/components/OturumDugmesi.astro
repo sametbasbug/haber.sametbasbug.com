@@ -9,7 +9,7 @@ const veritabani = getDatabase();
 const okuyucu = veritabani && oturumCereziVarMi(Astro.request)
   ? await pageReader(Astro.locals, veritabani, Astro.request)
   : null;
-const girisAcik = veritabani && !okuyucu && orbitLoginConfigured();
+const girisAcik = veritabani && !okuyucu && orbitLoginConfigured(Astro.request);
 
 // Keep the reading position, not arbitrary query parameters or an OAuth error.
 const sayfa = Astro.url.searchParams.get('sayfa');

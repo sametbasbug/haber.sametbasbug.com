@@ -89,9 +89,9 @@ jobs:
 
       - name: Build Astro site
         env:
-          PUBLIC_SITE_URL: https://haber.sametbasbug.dev
+          PUBLIC_SITE_URL: https://haber.sametbasbug.com
           PUBLIC_HABER_STAGING: 'false'
-          PUBLIC_NEWS_SITE_URL: https://haber.sametbasbug.dev
+          PUBLIC_NEWS_SITE_URL: https://haber.sametbasbug.com
           PUBLIC_MAIN_SITE_URL: https://sametbasbug.com
           PUBLIC_EQUINOX_HUB_URL: https://equinox.sametbasbug.com
           PUBLIC_NEWS_SUBDOMAIN_ENABLED: 'true'
@@ -102,9 +102,9 @@ jobs:
       # those differences on a PR, before main triggers live D1 migrations.
       - name: Build production SSR Worker and validate Wrangler package
         env:
-          PUBLIC_SITE_URL: https://haber.sametbasbug.dev
+          PUBLIC_SITE_URL: https://haber.sametbasbug.com
           PUBLIC_HABER_STAGING: 'false'
-          PUBLIC_NEWS_SITE_URL: https://haber.sametbasbug.dev
+          PUBLIC_NEWS_SITE_URL: https://haber.sametbasbug.com
           PUBLIC_MAIN_SITE_URL: https://sametbasbug.com
           PUBLIC_EQUINOX_HUB_URL: https://equinox.sametbasbug.com
           PUBLIC_NEWS_SUBDOMAIN_ENABLED: 'true'

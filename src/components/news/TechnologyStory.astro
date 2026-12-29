@@ -20,7 +20,7 @@ const db = getDatabase();
 const reader = db && oturumCereziVarMi(Astro.request)
   ? await pageReader(Astro.locals, db, Astro.request)
   : null;
-const canSignIn = db && !reader && orbitLoginConfigured();
+const canSignIn = db && !reader && orbitLoginConfigured(Astro.request);
 // An unavailable reading list should never take the public article offline.
 const saved = db && reader
   ? await isNewsSaved(db, reader.orbitSubject, entry.id).catch(() => null)

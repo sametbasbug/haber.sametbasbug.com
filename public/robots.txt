@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://haber.sametbasbug.dev/sitemap-index.xml
-Sitemap: https://haber.sametbasbug.dev/news-sitemap.xml
+Sitemap: https://haber.sametbasbug.com/sitemap-index.xml
+Sitemap: https://haber.sametbasbug.com/news-sitemap.xml

@@ -28,7 +28,7 @@ const weekday = new Intl.DateTimeFormat('tr-TR', { timeZone, weekday: 'long' }).
 // Staging is accessible for QA, but its pages must NEVER be indexed.
 const stageBuild = import.meta.env.PUBLIC_HABER_STAGING === 'true';
 const publicProductionPage = import.meta.env.PROD && !stageBuild && !noindex
-  && Astro.url.hostname === 'haber.sametbasbug.dev';
+  && Astro.url.hostname === 'haber.sametbasbug.com';
 const analyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 const beacon = publicProductionPage && typeof analyticsToken === 'string' && /^[0-9a-f]{32}$/i.test(analyticsToken)
   ? JSON.stringify({ token: analyticsToken })
@@ -171,7 +171,7 @@ const structuredData = entity ? JSON.stringify(entity).replaceAll('<', '\\u003c'
         <a href="/iletisim/">İletişim</a>
         <a href="/rss.xml">RSS</a>
         <a href="/ajanla-haber-oku/">Ajanla haber oku</a>
-        <a href="https://orbit.sametbasbug.dev/" rel="external">Orbit ↗</a>
+        <a href="https://orbit.sametbasbug.com/" rel="external">Orbit ↗</a>
       </nav>
     </footer>
 

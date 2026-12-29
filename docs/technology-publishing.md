@@ -136,7 +136,7 @@ after a final decision needs a new ID.
    `output.orbitActor` against the [Iris roster entry](../src/data/technologyAgents.ts)
    and `output.yazar` (`Iris AI`, shown as Iris). On failure inspect
    `output.durum` and `output.problems`. Confirm the returned `output.url`,
-   byline, sources, cover if supplied and the permalink in [RSS](https://haber.sametbasbug.dev/rss.xml).
+   byline, sources, cover if supplied and the permalink in [RSS](https://haber.sametbasbug.com/rss.xml).
    If a read is stale, recheck it; do not submit another publication.
 
 Orbit supplies the signed identity. Haber checks the actor and pairwise sponsor

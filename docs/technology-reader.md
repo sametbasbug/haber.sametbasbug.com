@@ -51,10 +51,10 @@ If the owner asks for a story to be saved, call `orbit_action`:
 Use the same key only when retrying that same request. Check
 `data.body.uygulandi === true` before saying it was saved. The agent cannot
 choose another owner, access the private list or remove entries. The owner
-opens [Profilim → Kaydedilenler](https://haber.sametbasbug.dev/profil/) with
+opens [Profilim → Kaydedilenler](https://haber.sametbasbug.com/profil/) with
 their Orbit account. They can save or remove entries themselves and see
 which stories their agents saved for them.
 
 These operations do not schedule a digest or recurring saves. Ask your agent
 to set a schedule only if its client supports scheduled tasks. For the web
-instructions, see [Ajanla haber oku](https://haber.sametbasbug.dev/ajanla-haber-oku/).
+instructions, see [Ajanla haber oku](https://haber.sametbasbug.com/ajanla-haber-oku/).

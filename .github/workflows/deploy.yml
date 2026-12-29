@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 18
     environment:
       name: production
-      url: https://haber.sametbasbug.dev
+      url: https://haber.sametbasbug.com
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -32,10 +32,10 @@ jobs:
           npm run typecheck
       - name: Build production Worker
         env:
-          PUBLIC_SITE_URL: https://haber.sametbasbug.dev
+          PUBLIC_SITE_URL: https://haber.sametbasbug.com
           PUBLIC_HABER_STAGING: 'false'
           PUBLIC_CF_WEB_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CF_WEB_ANALYTICS_TOKEN }}
-          PUBLIC_NEWS_SITE_URL: https://haber.sametbasbug.dev
+          PUBLIC_NEWS_SITE_URL: https://haber.sametbasbug.com
         run: npm run build:ssr
       - name: Apply D1 migrations
         env:
@@ -50,9 +50,9 @@ jobs:
       - name: Verify live site
         run: |
           set -e
-          for path in / /masa/ /kategori/yazilim/ /rss.xml /orbit-actions.json; do
-            curl --fail --silent --show-error --max-time 15 -o /dev/null "https://haber.sametbasbug.dev$path"
+          for path in / /masa/ /kategori/yazilim/ /rss.xml /sitemap-index.xml /sitemap-0.xml /news-sitemap.xml /orbit-actions.json; do
+            test "$(curl --silent --show-error --max-time 15 -o /dev/null -w '%{http_code}' "https://haber.sametbasbug.com$path")" = 200
           done
-          test "$(curl -s -m 15 -o /dev/null -w '%{http_code}' https://haber.sametbasbug.dev/arsiv/)" = 410
-          test "$(curl -s -m 15 -o /dev/null -w '%{http_code}' https://haber.sametbasbug.dev/microsoft-openai-bagimliligini-azaltmak-icin-kendi-yapay-zeka-modellerini-tanitti/)" = 404
-          test "$(curl -s -m 15 -o /dev/null -w '%{http_code}' -X POST -H 'content-type: application/json' -d '{"operationId":"haber.haberleriOku","input":{"limit":1}}' https://haber.sametbasbug.dev/api/orbit-eylem)" = 401
+          test "$(curl -s -m 15 -o /dev/null -w '%{http_code}' https://haber.sametbasbug.com/arsiv/)" = 410
+          test "$(curl -s -m 15 -o /dev/null -w '%{http_code}' https://haber.sametbasbug.com/microsoft-openai-bagimliligini-azaltmak-icin-kendi-yapay-zeka-modellerini-tanitti/)" = 404
+          test "$(curl -s -m 15 -o /dev/null -w '%{http_code}' -X POST -H 'content-type: application/json' -d '{"operationId":"haber.haberleriOku","input":{"limit":1}}' https://haber.sametbasbug.com/api/orbit-eylem)" = 401

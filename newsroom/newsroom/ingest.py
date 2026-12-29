@@ -25,7 +25,7 @@ from newsroom.sources import Source
 
 FEED_TIMEOUT_SECONDS = 15.0
 MAX_PARALLEL_FEEDS = 8
-USER_AGENT = "EquinoxHaber/1.0 (+https://haber.sametbasbug.dev)"
+USER_AGENT = "EquinoxHaber/1.0 (+https://haber.sametbasbug.com)"
 
 _WHITESPACE_RE = re.compile(r"\s+")
 _TAG_RE = re.compile(r"<[^>]+>")

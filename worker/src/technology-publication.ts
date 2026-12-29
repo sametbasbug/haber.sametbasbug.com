@@ -17,10 +17,11 @@ import { verifyNoteSection } from "./verify-note-section.ts";
 
 const DUPLICATE_TITLE_SIMILARITY = 82;
 const MAX_LIST = 50;
-const NEWS_ORIGIN = "https://haber.sametbasbug.dev";
+const NEWS_ORIGIN = "https://haber.sametbasbug.com";
 const STAGING_NEWS_ORIGIN = "https://haber-site-staging.samett33710.workers.dev";
 const STAGING_ORBIT_ISSUER = "https://orbit-v6-staging.samett33710.workers.dev";
 const PROD_ORBIT_ISSUERS = new Set([
+  "https://orbit.sametbasbug.com",
   "https://orbit.sametbasbug.dev",
   "https://orbit-v6-production.samett33710.workers.dev",
 ]);

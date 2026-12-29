@@ -25,7 +25,8 @@
   // (`deploy.yml`) ve statik derleme bozulmadan duruyor, yani hedef hâlâ
   // ayakta.
   "routes": [
-    { "pattern": "haber.sametbasbug.dev", "custom_domain": true }
+    { "pattern": "haber.sametbasbug.dev", "custom_domain": true },
+    { "pattern": "haber.sametbasbug.com", "custom_domain": true }
   ],
 
   // workers.dev adresi açık kalıyor. `routes` eklendiğinde wrangler onu

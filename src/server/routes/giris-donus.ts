@@ -14,6 +14,7 @@
  * `verifyOrbitToken` bu işi zaten yapıyor ve sınanmış durumda.
  */
 import type { APIRoute } from 'astro';
+import { orbitEnvForRequest } from '../../../worker/src/orbit-domains';
 import { getDatabase, getWorkerEnv } from '#runtime-env';
 import { verifyOrbitToken } from '../../../worker/src/identity';
 import { claimsOku, exchangeCode, orbitHttpForEnvironment } from '../orbit';
@@ -23,7 +24,7 @@ import { girisCereziSil, girisDurumuOku, okuyucuYazVeAl, oturumAc } from '../ses
 export const prerender = false;
 
 export const GET: APIRoute = async ({ request }) => {
-  const env = getWorkerEnv();
+  const env = orbitEnvForRequest(getWorkerEnv(), request);
   const db = getDatabase();
   const temizle = girisCereziSil(request);
   if (!env.ORBIT_ISSUER || !env.ORBIT_CLIENT_ID || !env.ORBIT_CLIENT_SECRET || !db) {

@@ -1,3 +1,4 @@
+import { orbitEnvForRequest } from '../../worker/src/orbit-domains';
 import { getWorkerEnv } from '#runtime-env';
 import { oturumOku } from '../server/session';
 
@@ -8,7 +9,7 @@ export function pageReader(locals: App.Locals, db: D1Database, request: Request)
   return page.haberReader ??= oturumOku(db, request, Date.now());
 }
 
-export function orbitLoginConfigured() {
-  const env = getWorkerEnv();
+export function orbitLoginConfigured(request: Request) {
+  const env = orbitEnvForRequest(getWorkerEnv(), request);
   return Boolean(env.ORBIT_ISSUER && env.ORBIT_CLIENT_ID && env.ORBIT_CLIENT_SECRET);
 }

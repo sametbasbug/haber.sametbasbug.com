@@ -10,6 +10,7 @@
  */
 import type { APIRoute } from 'astro';
 import { EQUINOX_HABER_ARCHIVE_PAGE_SIZE } from '../../data/equinoxHaber';
+import { technologyHomeLastPage } from '../../data/technologyPagination';
 import { technologyCategories } from '../../data/technologyCategories';
 import { getPublished } from '#news-source';
 
@@ -29,12 +30,11 @@ const STATIC_PATHS = [
 	'/yapay-zeka-ve-yayin-sureci/',
 	'/yazarlar/',
 	'/masa/',
-	'/arsiv/',
 	...technologyCategories.map(({ slug }) => `/kategori/${slug}/`),
 ];
 
 export const GET: APIRoute = async ({ site }) => {
-	const base = (site ?? new URL('https://haber.sametbasbug.dev')).toString().replace(/\/$/, '');
+	const base = (site ?? new URL('https://haber.sametbasbug.com')).toString().replace(/\/$/, '');
 	const [entries, historical] = await Promise.all([
 		getPublished({ includeTags: false, includeSources: false }),
 		getPublished({ publicationEra: 'legacy', includeTags: false, includeSources: false }),
@@ -42,9 +42,11 @@ export const GET: APIRoute = async ({ site }) => {
 
 	// /sayfa/N is a historical archive, never the technology feed.
 	// Counting new tech stories here generates phantom /sayfa/ URLs.
-	const pageCount = Math.max(1, Math.ceil(historical.length / EQUINOX_HABER_ARCHIVE_PAGE_SIZE));
+	const pageCount = Math.ceil(historical.length / EQUINOX_HABER_ARCHIVE_PAGE_SIZE);
+	const homePages = technologyHomeLastPage(entries.length - historical.length);
 	const paths = [
 		...STATIC_PATHS,
+		...Array.from({ length: homePages - 1 }, (_, i) => `/?sayfa=${i + 2}`),
 		...Array.from({ length: pageCount }, (_, i) => `/sayfa/${i + 1}/`),
 		...entries.map((entry: { id: string }) => `/${entry.id}/`),
 	];

@@ -13,6 +13,7 @@
  * korumasız kalır; kapatmadan önce buraya kendi kontrolünü ekle.
  */
 import type { APIRoute } from 'astro';
+import { orbitEnvForRequest } from '../../../worker/src/orbit-domains';
 import { getWorkerEnv } from '#runtime-env';
 import { authorizeUrl, orbitHttpForEnvironment, pkce, randomToken } from '../orbit';
 import { donusYolunuTemizle, girisCerezi } from '../session';
@@ -26,7 +27,7 @@ export const prerender = false;
 const SCOPES = ['openid', 'profile'] as const;
 
 export const POST: APIRoute = async ({ request }) => {
-  const env = getWorkerEnv();
+  const env = orbitEnvForRequest(getWorkerEnv(), request);
   if (!env.ORBIT_ISSUER || !env.ORBIT_CLIENT_ID || !env.ORBIT_CLIENT_SECRET) {
     return new Response('Orbit girişi bu ortamda yapılandırılmamış.', { status: 503 });
   }
