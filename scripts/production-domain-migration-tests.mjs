@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import rss from '@astrojs/rss';
-import { orbitEnvForRequest } from '../worker/src/orbit-domains.ts';
+import { legacyWriterEnvForRequest, orbitEnvForRequest } from '../worker/src/orbit-domains.ts';
 import { discover } from '../src/server/orbit.ts';
 import { stableFeedGuid } from '../src/data/rssIdentity.ts';
 
@@ -80,4 +80,18 @@ test('concurrent signed reads preserve the same existing owner and isolate the t
   for (const {orbit} of lanes) assert.equal(calls.get(orbit),2);
   for (const r of results) assert.equal(r.subject,'same-reader');
   assert.equal((await verifyOrbitActionToken(grants[0],lanes[1].orbit,base.ORBIT_AUDIENCE,fetchTest)).status,401);
+});
+
+test('re-enabled legacy writer never error-falls-back into development authentication', () => {
+  const untrusted = new Request('https://alias.example/api/publish');
+  assert.equal(legacyWriterEnvForRequest(base,untrusted),null);
+  assert.equal(legacyWriterEnvForRequest({...base, ORBIT_ISSUER:undefined},untrusted),null);
+  for (const {site,orbit} of lanes) {
+    const req = new Request(site+'/api/publish');
+    assert.equal(legacyWriterEnvForRequest({...base, ORBIT_AUDIENCE:'wrong'},req),null);
+    assert.equal(legacyWriterEnvForRequest({},req),null);
+    assert.equal(legacyWriterEnvForRequest(base,req).ORBIT_ISSUER,orbit);
+  }
+  const local = {};
+  assert.equal(legacyWriterEnvForRequest(local,new Request('http://localhost:8787/api/publish')),local);
 });

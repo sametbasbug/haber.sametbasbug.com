@@ -48,7 +48,7 @@ const when=(t:number)=>new Intl.DateTimeFormat('tr-TR',{month:'short',day:'numer
         {(page>1||result.more)&&<nav aria-label="Öncelik sayfaları">{page>1&&<a href={'?sayfa='+(page-1)}>← Önceki</a>}{result.more&&<a href={'?sayfa='+(page+1)}>Sonraki →</a>}</nav>}
       </section>
     </> : <section><h2>{status===401?'Orbit ile giriş yap':status===403?'Bu alan özel':'Yayın masasına şu anda ulaşılamıyor'}</h2>
-      {status===401 && db && orbitLoginConfigured() && <form method="post" action="/giris/orbit" data-astro-reload><input type="hidden" name="donus" value="/yayin-oncelikleri/"/><button type="submit" class="add">Orbit ile giriş</button></form>}
+      {status===401 && db && orbitLoginConfigured(Astro.request) && <form method="post" action="/giris/orbit" data-astro-reload><input type="hidden" name="donus" value="/yayin-oncelikleri/"/><button type="submit" class="add">Orbit ile giriş</button></form>}
       {status===403&&<p>Bu hesap yayın önceliklerine erişemiyor.</p>}</section>}
   </div>
 </TechnologyLayout>
