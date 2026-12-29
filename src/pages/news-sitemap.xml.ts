@@ -6,7 +6,7 @@ const NEWS_WINDOW_MS = 1000 * 60 * 60 * 24 * 2;
 const MAX_ITEMS = 1000;
 
 export async function GET(context: { site?: URL }) {
-  const site = context.site?.toString() ?? 'https://haber.sametbasbug.dev';
+  const site = context.site?.toString() ?? 'https://haber.sametbasbug.com';
   const now = Date.now();
   const entries = await getPublishedEquinoxHaber({
     publicationEra: 'technology',

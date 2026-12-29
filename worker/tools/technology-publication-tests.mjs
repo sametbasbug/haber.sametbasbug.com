@@ -51,9 +51,10 @@ assert.ok(!roundTrip.includes("## Ek kaynaklar"),"secondary sources must not lea
 
 // Production and staging API URLs must agree with signed Orbit identity.
 const stagingNewsOrigin = "https://haber-site-staging.samett33710.workers.dev";
-const productionNewsOrigin = "https://haber.sametbasbug.dev";
+const productionNewsOrigin = "https://haber.sametbasbug.com";
 const stageIssuer = "https://orbit-v6-staging.samett33710.workers.dev";
-const prodIssuer = "https://orbit.sametbasbug.dev";
+assert.equal(technologyNewsOrigin({ORBIT_ISSUER:"https://orbit.sametbasbug.dev", ORBIT_AUDIENCE:"orbit-haber"}), productionNewsOrigin);
+const prodIssuer = "https://orbit.sametbasbug.com";
 assert.equal(technologyNewsOrigin({ ORBIT_ISSUER: stageIssuer, ORBIT_AUDIENCE: "orbit-haber-staging" }), stagingNewsOrigin);
 assert.equal(technologyNewsOrigin({ ORBIT_ISSUER: prodIssuer, ORBIT_AUDIENCE: "orbit-haber" }), productionNewsOrigin);
 assert.equal(technologyNewsOrigin({ ORBIT_ISSUER: "https://orbit-v6-production.samett33710.workers.dev",
@@ -213,7 +214,7 @@ assert.equal(r.status, 200);
 assert.equal(r.body.kaynaklar.length, 2);
 assert.ok(r.body.metin.startsWith("# Güvenlik"));
 assert.ok(!r.body.metin.includes("## Kaynaklar"), "API source list must not duplicate the generated source section");
-assert.equal(r.body.url, `https://haber.sametbasbug.dev/${slug}/`);
+assert.equal(r.body.url, `https://haber.sametbasbug.com/${slug}/`);
 assert.deepEqual(r.body.duzeltmeler, [], "new article has no corrections");
 r = await read(readTechnologyAs({ slug: "../../private" }, env));
 assert.equal(r.status, 400);
@@ -403,7 +404,7 @@ database.exec(seedAdmin);
 assert.equal(database.prepare("SELECT COUNT(*) AS n FROM newsroom_administrators").get().n, 1);
 assert.equal(database.prepare("SELECT orbit_subject FROM newsroom_administrators").get().orbit_subject, "person-a");
 // Production issuer is public metadata; keys and network are test-only fixtures.
-const issuer = "https://orbit.sametbasbug.dev";
+const issuer = "https://orbit.sametbasbug.com";
 const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
 const jwk = await crypto.subtle.exportKey("jwk", pair.publicKey);
 globalThis.fetch = async (url) => {

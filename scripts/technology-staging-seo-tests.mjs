@@ -11,17 +11,17 @@ const dir=mkdtempSync(join(tmpdir(),'haber-staging-noindex-'));
 try {
   const robots=join(dir,'robots.txt');
   const headers=join(dir,'_headers');
-  writeFileSync(robots,'User-agent: *\nAllow: /\nSitemap: https://haber.sametbasbug.dev/sitemap-index.xml\n');
+  writeFileSync(robots,'User-agent: *\nAllow: /\nSitemap: https://haber.sametbasbug.com/sitemap-index.xml\n');
   const outcome=finalizeStagingAssets(dir,STAGE);
   assert.equal(outcome.robots,'User-agent: *\nDisallow: /\n');cases++;
-  assert.ok(!outcome.robots.includes('haber.sametbasbug.dev'));cases++;
+  assert.ok(!outcome.robots.includes('haber.sametbasbug.com'));cases++;
   assert.match(outcome.headers,/\/\*\n  X-Robots-Tag: noindex, nofollow/u);cases++;
   writeFileSync(robots,'User-agent: *\nAllow: /\n');
   writeFileSync(headers,'/_astro/*\n  Cache-Control: public, max-age=31536000\n');
   const added=finalizeStagingAssets(dir,STAGE);
   assert.match(added.headers,/Cache-Control: public/u);cases++;
   assert.match(added.headers,/X-Robots-Tag: noindex, nofollow/u);cases++;
-  assert.throws(()=>finalizeStagingAssets(dir,'https://haber.sametbasbug.dev'));cases++;
+  assert.throws(()=>finalizeStagingAssets(dir,'https://haber.sametbasbug.com'));cases++;
   assert.throws(()=>finalizeStagingAssets(dir,'https://evil.example'));cases++;
   assert.throws(()=>finalizeStagingAssets(dir,STAGE),
     /requires explicit review/u,'never silently duplicate robots headers');cases++;
@@ -46,7 +46,7 @@ try {
   // committed production robots.txt.
   const source=readFileSync(new URL('../public/robots.txt',import.meta.url),'utf8');
   assert.match(source,/Allow: \//u);cases++;
-  assert.match(source,/https:\/\/haber.sametbasbug.dev\/sitemap-index.xml/u);cases++;
+  assert.match(source,/https:\/\/haber.sametbasbug.com\/sitemap-index.xml/u);cases++;
   assert.ok(!source.includes('Disallow: /'));cases++;
 
   for (const file of ['TechnologyLayout.astro','BaseLayout.astro']){
@@ -66,7 +66,7 @@ try {
   // accidentally set PUBLIC_HABER_STAGING=true while the Worker is built
   // for the LIVE production site. Reject crossed site/news/build roles in
   // the real Astro configuration imports, not only in a test-side parser.
-  const prodOrigin='https://haber.sametbasbug.dev';
+  const prodOrigin='https://haber.sametbasbug.com';
   const configs=[
     {name:'astro.config.ssr.mjs', stage:'true', site:STAGE,news:STAGE,allowed:true},
     {name:'astro.config.ssr.mjs', stage:'false',site:prodOrigin,news:prodOrigin,allowed:true},

@@ -49,7 +49,7 @@ export function verifyNewsroomDeployOrder(allSteps){
   const build=step('Build production Worker');
   if(build.run.trim()!=='npm run build:ssr')throw Error('Non-SSR deployment');
   for(const key of ['PUBLIC_SITE_URL','PUBLIC_NEWS_SITE_URL']){
-    if(build.env?.[key]!=='https://haber.sametbasbug.dev'){
+    if(build.env?.[key]!=='https://haber.sametbasbug.com'){
       throw Error('Production origin mismatched');
     }
   }
@@ -70,7 +70,7 @@ export function verifyNewsroomDeployOrder(allSteps){
     'set -e','/orbit-actions.json','/rss.xml','--max-time 15',
     '/arsiv/','= 410',
     '/microsoft-openai-bagimliligini-azaltmak-icin-kendi-yapay-zeka-modellerini-tanitti/','= 404',
-    'https://haber.sametbasbug.dev/api/orbit-eylem','= 401',
+    'https://haber.sametbasbug.com/api/orbit-eylem','= 401',
   ]){
     if(!live.includes(requiredFragment))throw Error('Missing live HTTP gate: '+requiredFragment);
   }

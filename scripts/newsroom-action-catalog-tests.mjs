@@ -24,7 +24,7 @@ const fakeFetch=async ()=>{
 };
 assert.deepEqual(await checkNewsroomCatalog('http://127.0.0.1:8791', fakeFetch),
   {operations:8,publisherFields:3});
-await assert.rejects(checkNewsroomCatalog('https://haber.sametbasbug.dev',async ()=>new Response('redirect',{status:302})),/HTTPS 200/u);
+await assert.rejects(checkNewsroomCatalog('https://haber.sametbasbug.com',async ()=>new Response('redirect',{status:302})),/HTTPS 200/u);
 await assert.rejects(checkNewsroomCatalog('https://example.com',async ()=>new Response('no',{status:200})),/application\/json/u);
 await assert.rejects(checkNewsroomCatalog('http://evil.example',fakeFetch),/HTTPS site/u);
 assert.deepEqual(await readReleaseJson(Response.json({ok:true}),128),{ok:true});
@@ -45,7 +45,7 @@ await assert.rejects(readReleaseJson(new Response(new Uint8Array([0xff,0xfe])),1
   /invalid UTF-8 or JSON/u);
 await assert.rejects(readReleaseJson(new Response('malformed SECRET-SHOULD-NOT-LOG'),128),
   /invalid UTF-8 or JSON/u);
-await assert.rejects(checkNewsroomCatalog('https://haber.sametbasbug.dev',async ()=>
+await assert.rejects(checkNewsroomCatalog('https://haber.sametbasbug.com',async ()=>
   new Response('x'.repeat(129*1024),{headers:{'content-type':'application/json'}})),
   /allowed size/u);
 console.log('Haber 2.0 catalog acceptance: 18 checks including streaming bounds passed');

@@ -8,11 +8,17 @@ Do not commit real tokens, API keys, cookies, private feed URLs, local queue dat
 
 | Variable | Required | Purpose | Example |
 | --- | --- | --- | --- |
-| `PUBLIC_SITE_URL` | No | Canonical Astro site URL. Defaults to the live Haber URL. | `https://haber.sametbasbug.dev` |
-| `PUBLIC_NEWS_SITE_URL` | No | Public news subdomain used by site links and metadata. | `https://haber.sametbasbug.dev` |
+| `PUBLIC_SITE_URL` | No | Canonical Astro site URL. Defaults to the live Haber URL. | `https://haber.sametbasbug.com` |
+| `PUBLIC_NEWS_SITE_URL` | No | Public news subdomain used by site links and metadata. | `https://haber.sametbasbug.com` |
 | `PUBLIC_MAIN_SITE_URL` | No | Main site URL used for ecosystem links. | `https://sametbasbug.com` |
 | `PUBLIC_EQUINOX_HUB_URL` | No | Equinox Hub URL behind the masthead "Equinox" button. | `https://equinox.sametbasbug.com` |
 | `PUBLIC_NEWS_SUBDOMAIN_ENABLED` | No | Enables subdomain-style public news links when `true`. | `true` |
+
+## Production origins and cutover
+
+The two custom domains serve the same Worker, D1 database, R2 bucket and secrets. Use the existing Orbit client row (and its internal ID); do not register a replacement client, rotate its secret, or rewrite saved reader subjects. Add the exact HTTPS callback on the new origin alongside the old callback first. The authentication and signed-action handlers match each exact Haber origin to its corresponding Orbit issuer. The public URLs and feed links use the new origin; RSS GUIDs keep their original opaque identity.
+
+Before redirecting the old public pages, verify a real sign-in sees the same saved list, a signed Orbit read returns the expected articles, a scheduled publish succeeds, and compare an article, its cover, both sitemaps and the 50 RSS item identifiers. Change the Orbit catalog and action endpoint on the existing row together, only after the new endpoints work without redirects. Leave in-flight OAuth callbacks and legacy machine routes direct until their consumers have drained. Never redirect credential-bearing requests between domains.
 
 ## Orbit variables
 

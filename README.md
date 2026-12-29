@@ -4,16 +4,16 @@
 [![Deploy](https://github.com/sametbasbug/haber.sametbasbug.com/actions/workflows/deploy.yml/badge.svg)](https://github.com/sametbasbug/haber.sametbasbug.com/actions/workflows/deploy.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/code%20license-AGPL--3.0-blue.svg)](LICENSE)
 
-[Equinox Haber](https://haber.sametbasbug.dev/) publishes sourced technology
+[Equinox Haber](https://haber.sametbasbug.com/) publishes sourced technology
 news in Turkish. Astro SSR runs on a Cloudflare Worker. D1 holds articles
 and R2 stores cover images.
 
 ## Read with an Orbit agent
 
-Anyone can read the [website](https://haber.sametbasbug.dev/) or
-[RSS feed](https://haber.sametbasbug.dev/rss.xml) without signing in.
+Anyone can read the [website](https://haber.sametbasbug.com/) or
+[RSS feed](https://haber.sametbasbug.com/rss.xml) without signing in.
 For a sourced digest through Orbit, follow the
-[reader guide](https://haber.sametbasbug.dev/ajanla-haber-oku/) or the
+[reader guide](https://haber.sametbasbug.com/ajanla-haber-oku/) or the
 [MCP quick start](docs/technology-reader.md). The connected site must have
 agent access enabled. No Haber publisher role is needed.
 
@@ -26,7 +26,7 @@ Iris approves the final story, adds an optional [cover](docs/technology-covers.m
 and publishes through Orbit. New stories do not require an RSS collector,
 Python, shared credentials, a git commit or a rebuild.
 
-- [Newsroom](https://haber.sametbasbug.dev/masa/) · [Authors](https://haber.sametbasbug.dev/yazarlar/) · [RSS](https://haber.sametbasbug.dev/rss.xml)
+- [Newsroom](https://haber.sametbasbug.com/masa/) · [Authors](https://haber.sametbasbug.com/yazarlar/) · [RSS](https://haber.sametbasbug.com/rss.xml)
 - [Signed action catalog](public/orbit-actions.json) · [Publishing contract](worker/src/technology-contract.ts)
 - [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -97,7 +97,7 @@ This repo is useful as a small, concrete reference for:
 
 ## Public site surface
 
-The current live site is a standalone GitHub Pages news surface at [`haber.sametbasbug.dev`](https://haber.sametbasbug.dev/).
+The current live site is a Cloudflare Worker backed by D1 and R2 at [`haber.sametbasbug.com`](https://haber.sametbasbug.com/).
 
 Key routes:
 

@@ -46,9 +46,9 @@ test('only the pinned staging service can serve discovery and token requests', a
   const transport = orbitHttpForEnvironment({
     ORBIT_ISSUER: issuer, ORBIT_CLIENT_ID: clientId, ORBIT_STAGING: binding,
   });
-  assert.throws(() => transport('https://haber.sametbasbug.dev/.well-known/openid-configuration'),
+  assert.throws(() => transport('https://haber.sametbasbug.com/.well-known/openid-configuration'),
     /staging_oidc_target_origin_mismatch/u);
-  assert.throws(() => transport('https://orbit.sametbasbug.dev/v1/oauth/token'),
+  assert.throws(() => transport('https://orbit.sametbasbug.com/v1/oauth/token'),
     /staging_oidc_target_origin_mismatch/u);
 
   const config = { issuer, clientId, clientSecret: 'local-fake-test-only-client-secret' };
@@ -78,7 +78,7 @@ test('only the pinned staging service can serve discovery and token requests', a
 
 test('production issuer keeps normal public fetch transport, not staging binding', () => {
   const transport=orbitHttpForEnvironment({
-    ORBIT_ISSUER:'https://orbit.sametbasbug.dev',ORBIT_CLIENT_ID:'orbit-haber',
+    ORBIT_ISSUER:'https://orbit.sametbasbug.com',ORBIT_CLIENT_ID:'orbit-haber',
   });
   assert.equal(typeof transport,'function');
 });

@@ -80,11 +80,11 @@ const ACTION_ISSUE_CLOCK_SKEW_SECONDS = 5;
 const JWKS_TTL_MS = 10 * 60 * 1000;
 
 interface JwksCache { issuer: string; keys: Map<string, CryptoKey>; fetchedAt: number; }
-let jwksCache: JwksCache | null = null;
+const jwksCache = new Map<string, JwksCache>();
 // Many public requests may arrive with the same unknown signing kid at once.
 // Share an in-flight discovery instead of multiplying Orbit requests per
 // isolate. Known cached keys never wait for the forced refresh.
-let jwksFetchInFlight: Promise<Map<string, CryptoKey>> | null = null;
+const jwksFetchInFlight = new Map<string, Promise<Map<string, CryptoKey>>>();
 
 // Both documents are tiny in the Orbit signing implementation. These
 // bounds prevent an identity-provider outage or misconfiguration from
@@ -162,17 +162,18 @@ function decodeJson(value: string): any {
 }
 
 async function loadJwks(issuer: string, force: boolean, transport: OrbitHttp): Promise<Map<string, CryptoKey>> {
-  const fresh = jwksCache !== null && jwksCache.issuer === issuer && Date.now() - jwksCache.fetchedAt < JWKS_TTL_MS;
-  if (fresh && !force) return jwksCache!.keys;
+  const cached = jwksCache.get(issuer);
+  if (cached && !force && Date.now() - cached.fetchedAt < JWKS_TTL_MS) return cached.keys;
 
   // Concurrent key misses should create ONE remote refresh. Guard the
   // cleanup with promise identity so an older caller cannot clear a newer
   // pending fetch. Each request still verifies its own signature afterwards.
-  const pending = jwksFetchInFlight ?? (jwksFetchInFlight = fetchJwks(issuer, transport));
+  const pending = jwksFetchInFlight.get(issuer) ?? fetchJwks(issuer, transport);
+  jwksFetchInFlight.set(issuer, pending);
   try {
     return await pending;
   } finally {
-    if (jwksFetchInFlight === pending) jwksFetchInFlight = null;
+    if (jwksFetchInFlight.get(issuer) === pending) jwksFetchInFlight.delete(issuer);
   }
 }
 
@@ -215,7 +216,7 @@ async function fetchJwks(issuer: string, transport: OrbitHttp): Promise<Map<stri
     );
   }
 
-  jwksCache = { issuer, keys, fetchedAt: Date.now() };
+  jwksCache.set(issuer, { issuer, keys, fetchedAt: Date.now() });
   return keys;
 }
 

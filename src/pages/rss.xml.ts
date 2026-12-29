@@ -5,12 +5,13 @@
  * Old news remains available at the historical archive and original URLs.
  */
 import rss from '@astrojs/rss';
+import { stableFeedGuid } from '../data/rssIdentity';
 import { getPublishedEquinoxHaber } from '../data/equinoxHaber';
 
 const MAX_ITEMS = 50;
 
 export async function GET(context: { site?: URL }) {
-  const site = context.site?.toString() ?? 'https://haber.sametbasbug.dev';
+  const site = context.site?.toString() ?? 'https://haber.sametbasbug.com';
   const entries = await getPublishedEquinoxHaber({
     publicationEra: 'technology',
     limit: MAX_ITEMS,
@@ -27,6 +28,7 @@ export async function GET(context: { site?: URL }) {
       description: entry.data.description,
       pubDate: entry.data.pubDate,
       link: `/${entry.id}/`,
+      customData: stableFeedGuid(site, entry.id),
       categories: [entry.data.techCategory ?? 'teknoloji'],
     })),
     customData: '<language>tr-TR</language>',

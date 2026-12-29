@@ -61,7 +61,7 @@ function yayinUclari() {
 // A staging-only SEO build must NEVER be packaged with a production
 // canonical domain, and a production Worker must NEVER inherit the
 // staging noindex build flag or its site origin from a shell/CI setting.
-const PRODUCTION_ORIGIN = 'https://haber.sametbasbug.dev';
+const PRODUCTION_ORIGIN = 'https://haber.sametbasbug.com';
 const STAGING_ORIGIN = 'https://haber-site-staging.samett33710.workers.dev';
 const stagingBuild = process.env.PUBLIC_HABER_STAGING === 'true';
 const configuredSite = process.env.PUBLIC_SITE_URL || PRODUCTION_ORIGIN;

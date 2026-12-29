@@ -10,7 +10,7 @@ import { readReleaseJson } from './release-bounded-json.mjs';
 
 import { technologyCategorySlugs } from '../src/data/technologyCategories.ts';
 
-const ORBIT_ORIGIN='https://orbit.sametbasbug.dev';
+const ORBIT_ORIGIN='https://orbit.sametbasbug.com';
 
 export function validateOrbitTechnologyContract(doc) {
   if (!doc || typeof doc !== 'object' || Array.isArray(doc)

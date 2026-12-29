@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { firstArticleUrl } from './first-article-url.mjs';
-const origin='https://haber.sametbasbug.dev';
+const origin='https://haber.sametbasbug.com';
 const path='/gercek-haber-ornegi/';
 assert.equal(firstArticleUrl('<rss><channel><item><title>Haber</title><link>'+origin+path+'</link></item></channel></rss>', 'rss'), origin+path);
 assert.equal(firstArticleUrl('<rss><channel></channel></rss>','rss'),'');

@@ -45,7 +45,7 @@ let calls=0;
 const fakeFetch=async (resource,options)=>{
   calls++;
   const url=String(resource);
-  assert.ok(url.startsWith('https://orbit.sametbasbug.dev/v1/'));
+  assert.ok(url.startsWith('https://orbit.sametbasbug.com/v1/'));
   assert.equal(options.method,'GET');
   assert.equal(options.redirect,'manual');
   assert.ok(options.signal instanceof AbortSignal);

@@ -6,6 +6,7 @@
  * aynı fonksiyonu sınıyor.
  */
 import type { APIRoute } from 'astro';
+import { orbitEnvForRequest } from '../../../worker/src/orbit-domains';
 import { writeBrief } from '../../../worker/src/index';
 import { getWorkerEnv } from '#runtime-env';
 import { retiredWriterResponse } from './legacy-news-gate';
@@ -13,7 +14,7 @@ import { retiredWriterResponse } from './legacy-news-gate';
 export const prerender = false;
 
 export const POST: APIRoute = async ({ request }) => {
-  const env = getWorkerEnv();
+  const env = orbitEnvForRequest(getWorkerEnv(), request);
   const retired = retiredWriterResponse(env);
   if (retired) return retired;
   return writeBrief(request, env);

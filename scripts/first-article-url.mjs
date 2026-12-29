@@ -2,7 +2,7 @@
  * Empty technology RSS is valid on launch; fall back to an archived article.
  * Reject external and non-article destinations. */
 import { pathToFileURL } from 'node:url';
-const SITE = 'https://haber.sametbasbug.dev';
+const SITE = 'https://haber.sametbasbug.com';
 const ARTICLE = /^\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/u;
 
 export function firstArticleUrl(body, kind) {

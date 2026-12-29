@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { canonicalLegacySlugs } from './technology-legacy-permalinks.mjs';
 
-export const PRODUCTION = 'https://haber.sametbasbug.dev';
+export const PRODUCTION = 'https://haber.sametbasbug.com';
 export const STAGING = 'https://haber-site-staging.samett33710.workers.dev';
 export const EXPECTED = 580;
 const CONCURRENCY = 12;

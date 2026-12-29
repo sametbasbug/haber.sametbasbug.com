@@ -89,7 +89,7 @@ export async function checkNewsroomCatalog(origin, fetchImpl = fetch) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const address = process.argv[2] ?? 'https://haber.sametbasbug.dev';
+  const address = process.argv[2] ?? 'https://haber.sametbasbug.com';
   try {
     const result = await checkNewsroomCatalog(address);
     console.log('Haber 2.0 canlı katalog OK:', result.operations, 'işlem ve', result.publisherFields, 'yayın alanı');
