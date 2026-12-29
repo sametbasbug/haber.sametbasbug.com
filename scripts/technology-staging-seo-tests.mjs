@@ -14,7 +14,7 @@ try {
   writeFileSync(robots,'User-agent: *\nAllow: /\nSitemap: https://haber.sametbasbug.com/sitemap-index.xml\n');
   const outcome=finalizeStagingAssets(dir,STAGE);
   assert.equal(outcome.robots,'User-agent: *\nDisallow: /\n');cases++;
-  assert.ok(!outcome.robots.includes('haber.sametbasbug.com'));cases++;
+  assert.doesNotMatch(outcome.robots, /^Sitemap:/imu);cases++;
   assert.match(outcome.headers,/\/\*\n  X-Robots-Tag: noindex, nofollow/u);cases++;
   writeFileSync(robots,'User-agent: *\nAllow: /\n');
   writeFileSync(headers,'/_astro/*\n  Cache-Control: public, max-age=31536000\n');
@@ -46,7 +46,10 @@ try {
   // committed production robots.txt.
   const source=readFileSync(new URL('../public/robots.txt',import.meta.url),'utf8');
   assert.match(source,/Allow: \//u);cases++;
-  assert.match(source,/https:\/\/haber.sametbasbug.com\/sitemap-index.xml/u);cases++;
+  assert.deepEqual(source.split(/\r?\n/u).filter(line => /^Sitemap:/iu.test(line)), [
+    'Sitemap: https://haber.sametbasbug.com/sitemap-index.xml',
+    'Sitemap: https://haber.sametbasbug.com/news-sitemap.xml',
+  ]);cases++;
   assert.ok(!source.includes('Disallow: /'));cases++;
 
   for (const file of ['TechnologyLayout.astro','BaseLayout.astro']){
